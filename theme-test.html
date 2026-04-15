@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Test - RAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .test-section {
+            padding: 2rem;
+            margin: 2rem 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .status {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        .success { background: #10b981; color: white; }
+        .info { background: var(--accent); color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h2>RAI Theme Test</h2>
+                </div>
+                <button id="theme-toggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="test-section">
+            <h1>Dark/Light Mode Test</h1>
+            <p>This page tests the theme toggle functionality.</p>
+            
+            <div class="status info">
+                Click the theme toggle button in the navigation to test dark/light mode switching.
+            </div>
+            
+            <div id="theme-status" class="status success">
+                Current theme: <span id="current-theme">Dark</span>
+            </div>
+        </section>
+
+        <section class="test-section">
+            <h2>Test Elements</h2>
+            <p>These elements should change colors when you toggle the theme:</p>
+            
+            <div style="margin: 1rem 0;">
+                <button class="btn-primary">Primary Button</button>
+                <button class="btn-secondary">Secondary Button</button>
+            </div>
+            
+            <div style="margin: 1rem 0;">
+                <input type="text" placeholder="Test input field" style="margin-right: 1rem;">
+                <select>
+                    <option>Test dropdown</option>
+                </select>
+            </div>
+            
+            <div style="margin: 1rem 0;">
+                <a href="#" style="color: var(--accent);">Test link</a>
+            </div>
+        </section>
+
+        <section class="test-section">
+            <h2>Navigation Links</h2>
+            <ul class="nav-links" style="display: flex; gap: 1rem; list-style: none;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="apply.html">Apply</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rwanda Advanced Institution. Theme Test Page</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced theme script with status updates
+        const themeToggle = document.getElementById('theme-toggle');
+        const currentThemeSpan = document.getElementById('current-theme');
+        
+        function updateThemeStatus() {
+            const isLightMode = document.body.classList.contains('light-mode');
+            currentThemeSpan.textContent = isLightMode ? 'Light' : 'Dark';
+            console.log('Theme updated to:', isLightMode ? 'Light' : 'Dark');
+        }
+        
+        // Initialize theme
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        updateThemeStatus();
+        
+        // Theme toggle event
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            if (document.body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+            updateThemeStatus();
+        });
+        
+        console.log('Theme test page loaded successfully');
+    </script>
+</body>
+</html>
